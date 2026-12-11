@@ -1,0 +1,33 @@
+
+def dynamicArray(n, queries):
+    seqList = [[] for _ in range(n)]
+    lastAnswer = 0
+    answer = []
+
+    for query in queries:
+        t, x, y = query
+        idx = (x ^ lastAnswer) % n
+
+        if t == 1:
+            seqList[idx].append(y)
+        elif t == 2:
+            lastAnswer = seqList[idx][y % len(seqList[idx])]
+            answer.append(lastAnswer)
+
+    return answer
+
+
+if __name__ == '__main__':
+    first_multiple_input = input().split()
+    n = int(first_multiple_input[0])
+    q = int(first_multiple_input[1])
+
+    queries = []
+
+    for _ in range(q):
+        queries.append(list(map(int, input().split())))
+
+    result = dynamicArray(n, queries)
+
+    for value in result:
+        print(value)
